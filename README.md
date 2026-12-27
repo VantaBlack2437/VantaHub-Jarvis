@@ -1,6 +1,6 @@
 # VantaHub × Jarvis
 
-**A self-hosted wall dashboard, plus a local-LLM "Jarvis" that researches the news overnight and reads you a spoken, captioned morning briefing. It runs on a six-year-old GPU.**
+**A self-hosted wall dashboard, plus a local-LLM "Jarvis" that researches the news overnight and reads you a spoken, captioned morning briefing. It runs on a ten-year-old GPU.**
 
 ![The weather scene: the voice-reactive sphere moves left while a themed weather card fades in](docs/images/weather-scene.jpg)
 

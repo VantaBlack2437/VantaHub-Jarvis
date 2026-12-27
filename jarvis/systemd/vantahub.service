@@ -1,0 +1,12 @@
+[Unit]
+Description=VantaHub dashboard server
+After=network.target
+
+[Service]
+WorkingDirectory=@VANTAHUB_DIR@
+ExecStart=@NODE@ @VANTAHUB_DIR@/server.js
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,8 @@
+[Unit]
+Description=Open the VantaHub wall display (Firefox kiosk)
+
+[Service]
+Type=oneshot
+# kiosk.sh waits for the overnight brief to finish, then launches Firefox in its own transient unit
+ExecStart=@JARVIS_DIR@/kiosk.sh start
+TimeoutStartSec=1h

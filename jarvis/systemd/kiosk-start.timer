@@ -1,0 +1,10 @@
+[Unit]
+Description=Open the wall display around 05:00
+
+[Timer]
+OnCalendar=*-*-* 05:00:00
+RandomizedDelaySec=120
+# not persistent: if the PC was off at 05:00, don't pop the dashboard open at a random later time
+
+[Install]
+WantedBy=timers.target

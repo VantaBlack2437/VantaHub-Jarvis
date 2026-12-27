@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VantaHub</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23140e28'/%3E%3Cpath d='M8 9h16L16 24z' fill='%23ff7eb6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+JP:wght@300;400;500;700&family=Sora:wght@200;300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="display.css">
+<link rel="stylesheet" href="brief.css">
+</head>
+<body data-theme="sakura">
+  <div class="bg"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><i class="grid"></i><i class="scan"></i></div>
+  <canvas id="fx"></canvas>
+
+  <div id="viewport">
+    <main id="stage">
+      <section class="left">
+        <header class="top">
+          <div class="timeblock">
+            <div class="greet" id="greet"></div>
+            <div class="clockrow">
+              <div class="clock"><span id="hh">--</span><span class="colon">:</span><span id="mm">--</span><span id="ss" class="ss"></span></div>
+              <div class="vsep"></div>
+              <div class="wd"><div id="wdjp" class="wdjp"></div><div id="wden" class="wden"></div></div>
+            </div>
+            <div class="dateline" id="dateline"></div>
+          </div>
+          <div class="topright">
+            <div class="quote" id="quote"><div class="qjp"></div><div class="qen"></div></div>
+            <div class="progs" id="progs"></div>
+          </div>
+        </header>
+        <div class="trackers" id="trackers"></div>
+        <div class="bottom">
+          <section class="panel goals" id="goals"></section>
+          <section class="panel summary" id="summary"></section>
+        </div>
+      </section>
+
+      <section class="right">
+        <section class="panel events" id="events"></section>
+        <section class="panel projects" id="projects"></section>
+        <section class="panel reports" id="reports"></section>
+      </section>
+
+      <footer class="panel sysbar" id="sysbar"></footer>
+    </main>
+  </div>
+
+  <div id="dim"></div>
+  <div id="status"><i></i><span>connecting…</span></div>
+  <script src="common.js"></script>
+  <script src="brief.js"></script>
+  <script src="display.js"></script>
+</body>
+</html>

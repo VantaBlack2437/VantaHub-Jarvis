@@ -1,0 +1,13 @@
+[Unit]
+Description=Overnight research brief (local LLM)
+
+[Service]
+Type=oneshot
+WorkingDirectory=@JARVIS_DIR@
+# Close the wall-display Firefox first so it is not competing with the LLM and the voice for the GPU.
+# (The leading '-' means: carry on even if there was nothing to close.)
+ExecStartPre=-@JARVIS_DIR@/kiosk.sh stop
+ExecStart=@JARVIS_DIR@/.venv/bin/python @JARVIS_DIR@/brief.py
+ExecStartPost=-@JARVIS_DIR@/.venv/bin/python @JARVIS_DIR@/speak.py
+TimeoutStartSec=8h
+Nice=10

@@ -1,0 +1,90 @@
+/* VantaHub × Jarvis — morning brief overlay. The sphere is a fixed blue; the weather card follows the dashboard theme. */
+#brief {
+  position: fixed; inset: 0; z-index: 70; opacity: 0; pointer-events: none;
+  transition: opacity .9s ease;
+  background: radial-gradient(ellipse at 50% 47%, rgba(5, 13, 34, .84) 0%, rgba(2, 5, 14, .95) 70%);
+}
+#brief.on { opacity: 1; pointer-events: auto; }
+#brief canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#brief .cap, #brief .tap {
+  position: absolute; left: 0; right: 0; text-align: center; font-family: 'Sora', system-ui, sans-serif;
+  font-weight: 300; letter-spacing: .06em; color: rgba(140, 190, 255, .62);
+}
+#brief .cap { bottom: 8vh; font-size: clamp(14px, 1.45vw, 24px); }
+#brief .cap[hidden], #brief .tap[hidden] { display: none; }
+#brief .tap { bottom: 15vh; font-size: clamp(16px, 1.7vw, 28px); color: rgba(190, 228, 255, .9); animation: briefPulse 2s ease-in-out infinite; }
+@keyframes briefPulse { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+body.lite #brief .tap { animation: none; }
+
+/* ───────── captions ───────── */
+#brief .cue {
+  position: absolute; left: 50%; bottom: 9vh; width: min(72vw, 1400px); transform: translateX(-50%);
+  text-align: center; font: 300 clamp(20px, 2.15vw, 40px) / 1.4 var(--font, 'Sora', system-ui, sans-serif);
+  color: rgba(226, 238, 255, .96); text-shadow: 0 0 28px rgba(60, 140, 255, .5), 0 2px 12px rgba(0, 0, 0, .6);
+  text-wrap: balance; opacity: 0; transition: opacity .3s ease; pointer-events: none;
+}
+#brief .cue.on { opacity: 1; animation: cueIn .4s ease both; }
+@keyframes cueIn { from { opacity: 0; transform: translate(-50%, 8px); } to { opacity: 1; transform: translate(-50%, 0); } }
+
+/* ───────── weather card ───────── */
+#brief .wx {
+  position: absolute; left: 68%; top: 46%; width: min(36vw, 680px); pointer-events: none;
+  padding: clamp(18px, 2.5vh, 32px) clamp(24px, 2.4vw, 46px);
+  border-radius: 22px; color: var(--text, #f4effd); font-family: var(--font, 'Sora', system-ui, sans-serif);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .015)), var(--panel, rgba(24, 16, 46, .6));
+  border: 1px solid var(--line, rgba(255, 255, 255, .1));
+  box-shadow: 0 0 90px -30px var(--g1, rgba(255, 126, 182, .3)), 0 30px 80px -40px rgba(0, 0, 0, .8);
+  opacity: 0; transform: translate(calc(-50% + 28px), -50%);
+  transition: opacity .9s ease, transform 1s cubic-bezier(.2, .8, .2, 1);
+}
+#brief .wx.on { opacity: 1; transform: translate(-50%, -50%); }
+#brief .wx::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: .8;
+  background: radial-gradient(120% 80% at 0% 0%, var(--g1, transparent), transparent 55%), radial-gradient(100% 80% at 100% 100%, var(--g2, transparent), transparent 55%);
+}
+#brief .wx > * { position: relative; }
+#brief .wx-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1em; }
+#brief .wx-place { font-size: clamp(18px, 1.55vw, 28px); font-weight: 500; letter-spacing: .02em; }
+#brief .wx-date { font-size: clamp(12px, 1vw, 18px); color: var(--muted, #aa9fc6); }
+#brief .wx-icon { display: block; width: clamp(110px, 10.5vw, 200px); height: auto; margin: 1.4vh auto .6vh; overflow: visible; }
+#brief .wx-temp { display: flex; justify-content: center; align-items: baseline; gap: .6em; }
+#brief .wx-temp .hi {
+  font-size: clamp(56px, 5.6vw, 106px); font-weight: 200; line-height: 1; letter-spacing: -.02em;
+  background: linear-gradient(135deg, var(--a, #ff7eb6), var(--a2, #b48cff)); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+#brief .wx-temp .lo { font-size: clamp(16px, 1.5vw, 26px); color: var(--muted, #aa9fc6); }
+#brief .wx-temp .lo b { font-weight: 500; color: var(--text, #f4effd); }
+#brief .wx-desc { text-align: center; margin-top: .4vh; font-size: clamp(17px, 1.6vw, 28px); font-weight: 300; }
+#brief .jp { display: block; font-family: var(--jp, 'Noto Sans JP', sans-serif); letter-spacing: .18em; }
+#brief .wx-desc .jp { margin-top: .5vh; font-size: .62em; color: var(--a, #ff7eb6); }
+#brief .wx-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5vh 1vw; margin-top: 2vh; padding-top: 2vh;
+  border-top: 1px solid var(--line, rgba(255, 255, 255, .1)); text-align: center;
+}
+#brief .wx-grid .v { font-size: clamp(20px, 1.9vw, 34px); font-weight: 300; }
+#brief .wx-grid .v small { font-size: .5em; margin-left: .3em; color: var(--muted, #aa9fc6); }
+#brief .wx-grid .l { margin-top: .3vh; font-size: clamp(12px, .95vw, 17px); color: var(--muted, #aa9fc6); }
+#brief .wx-grid .l .jp { margin-top: .2vh; font-size: .82em; color: var(--faint, #6e6390); letter-spacing: .12em; }
+
+/* weather icons: line art tinted by the theme (--a, --a2), gently animated */
+#brief .wx-icon * { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+#brief .wx-icon .cl-edge * { fill: var(--a, #ff7eb6); stroke: var(--a, #ff7eb6); stroke-width: 7; }
+#brief .wx-icon .cl-fill * { fill: color-mix(in srgb, var(--a, #ff7eb6) 14%, var(--bg1, #1b1032)); stroke: none; }
+#brief .wx-icon .cloud.back { opacity: .55; }
+#brief .wx-icon .cloud { animation: wxDrift 7s ease-in-out infinite alternate; }
+#brief .wx-icon .sun .rays line { stroke: var(--a2, #b48cff); stroke-width: 4; }
+#brief .wx-icon .sun .rays { transform-box: fill-box; transform-origin: center; animation: wxSpin 60s linear infinite; }
+#brief .wx-icon .sun .disc { fill: color-mix(in srgb, var(--a2, #b48cff) 30%, var(--bg1, #1b1032)); stroke: var(--a2, #b48cff); stroke-width: 4; }
+#brief .wx-icon .drop { stroke: var(--a2, #b48cff); stroke-width: 4; animation: wxFall 1.1s linear infinite; }
+#brief .wx-icon .flake { fill: var(--a2, #b48cff); stroke: none; animation: wxFlake 2.2s linear infinite; }
+#brief .wx-icon .bolt { fill: var(--a2, #b48cff); stroke: var(--a2, #b48cff); stroke-width: 2; animation: wxFlash 3.2s ease-in-out infinite; }
+#brief .wx-icon .fog { stroke: var(--a2, #b48cff); stroke-width: 4; animation: wxFog 5s ease-in-out infinite alternate; }
+#brief .wx-icon .fog.f2 { animation-delay: -1.7s; }
+#brief .wx-icon .fog.f3 { animation-delay: -3.2s; }
+@keyframes wxDrift { from { transform: translateX(-3px); } to { transform: translateX(3px); } }
+@keyframes wxSpin { to { transform: rotate(360deg); } }
+@keyframes wxFall { 0% { transform: translateY(-8px); opacity: 0; } 25% { opacity: 1; } 100% { transform: translateY(12px); opacity: 0; } }
+@keyframes wxFlake { 0% { transform: translateY(-8px); opacity: 0; } 25% { opacity: 1; } 100% { transform: translateY(14px); opacity: 0; } }
+@keyframes wxFlash { 0%, 55%, 100% { opacity: 1; } 60% { opacity: .25; } 65% { opacity: 1; } 70% { opacity: .35; } }
+@keyframes wxFog { from { transform: translateX(-5px); } to { transform: translateX(5px); } }
+body.lite #brief .wx-icon * { animation: none !important; }
